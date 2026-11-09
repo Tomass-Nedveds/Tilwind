@@ -2,40 +2,31 @@
 
 Aizpildiet šo daļu individuāli nodarbības beigās, **neizmantojot mākslīgā intelekta rīkus**.
 
+---
+
 Ieteicamais kopējais apjoms: **aptuveni 200–300 vārdi**.
+**1. Props tipi**
+
+Kļūda parādījās redaktorā un pēc `npm run build`, jo TypeScript pārbaudīja nepareizus props. JavaScript projektā šāda kļūda varētu parādīties tikai darbības laikā vai vispār palikt nepamanīta.
 
 ---
 
-## 1. Props tipi
+**2. Kas pārnāca, kas pazuda**
 
-5. sadaļā jūs izdzēsāt obligātu prop (`note`) un ierakstījāt neeksistējošu vērtību (`tone="green"`).
-
-Kur un kad parādījās kļūda — redaktorā, pārlūkā, pēc `npm run build`? Ko tieši tā teica?
-
-Kas notiktu ar to pašu kļūdu pagājušā gada React projektā, kas bija rakstīts JavaScript?
+`types.ts`, `guards.ts` un `api.ts` varēja pārnest, jo tie nebija atkarīgi no React. `render.ts` izmantoja DOM elementus un tiešu HTML attēlošanu, tāpēc tas bija jāpielāgo React.
 
 ---
 
-## 2. Kas pārnāca, kas pazuda
+**3. Funkcija kā prop**
 
-`types.ts`, `guards.ts` un `api.ts` pārnesāt uz React projektu bez nevienas izmaiņas, bet `render.ts` — nē.
+`ErrorBox` neielādē projektus pats, jo tā atbildība ir tikai par kļūdas attēlošanu. Ja tas pats izsauktu `fetchProjects()`, komponentes būtu ciešāk saistītas.
 
-Paskaidrojiet, kāpēc pirmos trīs varēja pārnest tieši tādus, kādi tie ir. Kas `render.ts` bija tāds, kā šajos trīs failos nav?
-
----
-
-## 3. Funkcija kā prop
-
-`ErrorBox` saņem `onRetry: () => void` un pati neko neielādē.
-
-Kāpēc `ErrorBox` neizsauc `fetchProjects()` pati? Ko jūs zaudētu, ja tā darītu?
-
-Kāda ir atšķirība starp `onClick={onRetry}` un `onClick={onRetry()}`?
+`onClick={onRetry}` izsauc funkciju pēc klikšķa, bet `onClick={onRetry()}` izsauc to uzreiz.
 
 ---
 
-## 4. `key` un stāvoklis
+**4. `key` un stāvoklis**
 
-Kāpēc saraksta elementa `key` ir `project.id`, nevis masīva indekss? Kura pārbaude jums parādīja aizmirstu `key`, un kura — klusēja?
+Izmantoju `project.id`, jo tas ir unikāls un nemainās, atšķirībā no masīva indeksa. Brīdinājumu par trūkstošu `key` parādīja React konsolē, bet TypeScript šo kļūdu neuztvēra.
 
-11. sadaļas 7. pārbaudē `render()` tika izsaukts vairākas reizes, bet filtrs palika uz **Done**. Kur šī vērtība glabājas, un kāpēc jauni props to neizdzēsa?
+Filtrs `Done` glabājas komponentes stāvoklī (`useState`). Jauni props to neizdzēš, jo props un komponentes lokālais stāvoklis ir atšķirīgas lietas.

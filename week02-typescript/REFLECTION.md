@@ -4,35 +4,29 @@ Aizpildiet šo daļu individuāli nodarbības beigās, **neizmantojot mākslīg�
 
 Ieteicamais kopējais apjoms: **aptuveni 200–300 vārdi**.
 
----
-
-## 1. Ko deva tipi?
-
-Savā formulējumā paskaidrojiet, kāda ir atšķirība starp JavaScript un TypeScript.
-
-Aprakstiet **vienu konkrētu kļūdu**, ko TypeScript jums parādīja šī darba laikā. Ko kods darīja nepareizi, un kā jūs to izlabojāt?
 
 ---
 
-## 2. `null` un `querySelector`
+**1. Ko deva tipi?**
 
-Kāpēc TypeScript uzskata, ka `document.querySelector(...)` rezultāts var būt `null`?
-
-Parādiet, kā jūs šo gadījumu apstrādājāt savā kodā, un paskaidrojiet, kāpēc izvēlējāties tieši šo veidu.
+JavaScript pārbauda kļūdas darbības laikā, bet TypeScript palīdz tās atrast jau rakstīšanas laikā. Piemēram, TypeScript parādīja kļūdu, kad funkcijai nodevu nepareiza tipa vērtību. Es izmainīju vērtību uz pareizo tipu.
 
 ---
 
-## 3. Dati no ārpuses
+**2. `null` un `querySelector`**
 
-`localStorage` saturu var izmainīt jebkurš lietotājs caur DevTools.
-
-Paskaidrojiet:
-
-- kāpēc `JSON.parse` rezultātam nevar vienkārši uzticēties, pat ja kodā tam ir norādīts tips;
-- kāpēc lietotāja tekstu nedrīkst ievietot lapā ar `innerHTML`.
+TypeScript uzskata, ka rezultāts var būt `null`, jo meklētais HTML elements var neeksistēt. Es izmantoju `if (!element) return`, lai pārbaudītu, vai elements eksistē, pirms to izmantoju.
 
 ---
 
-## 4. Jūsu vērtējums
+**3. Dati no ārpuses**
 
-Aprakstiet vienu situāciju, kurā TypeScript, jūsuprāt, ir lieks, un vienu, kurā bez tā būtu grūti iztikt. Pamatojiet.
+`JSON.parse` tikai pārveido tekstu par JavaScript datiem, bet nepārbauda, vai tie ir pareizā formātā. Arī norādīts TypeScript tips negarantē datu pareizību.
+
+`innerHTML` var izpildīt ļaunprātīgu HTML vai JavaScript kodu. Tāpēc lietotāja tekstam drošāk izmantot `textContent`.
+
+---
+
+**4. Jūsu vērtējums**
+
+TypeScript var būt lieks ļoti mazos projektos, kur ir tikai dažas vienkāršas funkcijas. Taču lielos projektos tas ir ļoti noderīgs, jo palīdz atrast kļūdas, saprast datu struktūru un uzturēt kodu.

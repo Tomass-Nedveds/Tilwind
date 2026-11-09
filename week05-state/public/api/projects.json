@@ -1,0 +1,38 @@
+[
+  {
+    "id": "responsive-portfolio",
+    "title": "Responsive Portfolio",
+    "description": "Create a polished portfolio with reusable components and responsive layouts.",
+    "category": "Frontend",
+    "status": "active",
+    "dueDate": "2026-12-13",
+    "progress": 72
+  },
+  {
+    "id": "weather-dashboard",
+    "title": "Weather Dashboard",
+    "description": "Fetch remote data, handle loading states, and present forecast information clearly.",
+    "category": "API",
+    "status": "active",
+    "dueDate": "2026-12-20",
+    "progress": 45
+  },
+  {
+    "id": "task-manager",
+    "title": "Task Manager",
+    "description": "Build a small CRUD interface with filtering, local storage, and form validation.",
+    "category": "JavaScript",
+    "status": "done",
+    "dueDate": "2026-12-01",
+    "progress": 100
+  },
+  {
+    "id": "notes-app",
+    "title": "Notes App",
+    "description": "Design a clean notes interface with tags, search, and a distraction-free editor.",
+    "category": "Design",
+    "status": "active",
+    "dueDate": "2026-12-27",
+    "progress": 15
+  }
+]

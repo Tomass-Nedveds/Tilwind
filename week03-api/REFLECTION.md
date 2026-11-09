@@ -6,34 +6,25 @@ Ieteicamais kopējais apjoms: **aptuveni 200–300 vārdi**.
 
 ---
 
-## 1. Kad `fetch` nemet kļūdu?
+**1. Kad `fetch` nemet kļūdu?**
 
-`fetch` nemet kļūdu, ja serveris atbild ar statusu 404 vai 500.
-
-Paskaidrojiet, kāpēc tā ir problēma, un parādiet rindu savā kodā, kas šo gadījumu apstrādā.
+`fetch` pats neuzskata 404 un 500 par kļūdām, tāpēc pārbaudu `response.ok`. Ja atbilde nav veiksmīga, tiek parādīta kļūda.
 
 ---
 
-## 2. `any` un `unknown`
+**2. `any` un `unknown`**
 
-`response.json()` atgriež `Promise<any>`.
+`any` ļauj izmantot datus bez pārbaudes, tāpēc var rasties kļūdas. `unknown` liek vispirms pārbaudīt datu tipu. `as Project[]` tikai pasaka TypeScript, kādu tipu sagaidīt, bet type guard reāli pārbauda datus.
 
-Paskaidrojiet savā formulējumā, kāpēc ar to ir bīstami strādāt un ko maina `const data: unknown = await response.json();`.
-
-Kāda ir atšķirība starp `data as Project[]` un type guard funkciju?
 
 ---
 
-## 3. Sveša API dati
+**3. Sveša API dati**
 
-Kāpēc Open-Meteo atbildi (`temperature_2m`, `wind_speed_10m`, ...) pārveidojām **savā** tipā `CurrentWeather`, nevis izmantojām API lauku nosaukumus visā lietotnē?
-
-Kas notiktu ar jūsu lapu, ja Open-Meteo rīt pārdēvētu kādu lauku?
+Izveidojām savu `CurrentWeather` tipu, lai lietotnē būtu vienādi un saprotami nosaukumi. Ja API mainītu lauku nosaukumus, būtu jāpielāgo tikai datu pārveidošanas vieta.
 
 ---
 
-## 4. Lietotāja skatījums
+**4. Lietotāja skatījums**
 
-Aprakstiet **vienu** pārbaudi, ko jūs veicāt ar DevTools (lēns tīkls, bloķēts pieprasījums, bojāts JSON, tukšs saraksts).
-
-Ko lietotājs redzēja **pirms** ielādes stāvokļu pievienošanas un ko redz tagad?
+Ar DevTools pārbaudīju lēnu tīklu. Pirms ielādes stāvokļiem lapa izskatījās tukša un lietotājs nesaprata, vai dati tiek ielādēti. Tagad tiek parādīts ielādes paziņojums, kamēr dati tiek saņemti.
